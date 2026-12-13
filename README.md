@@ -36,3 +36,12 @@ Comandos úteis: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build
 - **Prévia do produto:** `/api/preview` segue o link (link.amazon → amzlinks.in → amazon.es) e lê título, imagem, preço e avaliação. A Amazon pode bloquear pedidos vindos dos servidores da Vercel. Nesse caso a prévia devolve só o ASIN e completas o resto à mão.
 - **Preços:** os preços ficam guardados e não se atualizam sozinhos. Usa "Atualizar prévia" na edição do produto.
 - **Personalização:** o nome do site está em `src/components/layout/Logo.tsx` (`SITE_NAME`) e as cores em `src/index.css`.
+
+## SEO e IA
+
+- **HTML para crawlers:** `/api/render` serve cada página pública com title, description, canonical, Open Graph, JSON-LD (Product, BreadcrumbList, ItemList, WebSite com pesquisa) e o conteúdo em HTML. Assim o Google e os crawlers de IA (que não executam JavaScript) leem tudo. O HTML base é embutido na função durante o `vite build` (`api/_generated/app-html.ts`).
+- **`/sitemap.xml`:** gerado a partir da base de dados (com imagens). **`/robots.txt`:** autoriza os crawlers de IA e bloqueia `/admin`, `/api`, `/go` e `/pesquisa`.
+- **`/llms.txt`** (índice) e **`/llms-full.txt`** (catálogo completo em Markdown) para assistentes de IA.
+- Só a produção é indexável. Os previews da Vercel ficam com `noindex`.
+- **Domínio próprio:** define `SITE_URL=https://teudominio.pt` na Vercel para os canonicals e o sitemap usarem esse domínio.
+- **Página no browser:** `/api/render?path=/p/slug` em `npm run dev` mostra o HTML que os bots recebem.
