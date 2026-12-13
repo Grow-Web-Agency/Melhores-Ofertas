@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/go/:slug", "destination": "/api/go/:slug" },
+    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
+  ]
+}
