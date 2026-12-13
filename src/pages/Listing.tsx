@@ -99,7 +99,7 @@ export function SearchPage() {
       title={q ? `Resultados para "${q}"` : 'Todos os produtos'}
       subtitle={products.data ? `${products.data.length} resultados${category ? ` em ${category.name}` : ''}` : undefined}
     >
-      <Seo title={q ? `Pesquisa: ${q}` : 'Pesquisa'} />
+      <Seo title={q ? `Pesquisa: ${q}` : 'Pesquisa'} noindex />
       <ProductGrid products={products.data} loading={products.isLoading} />
     </ListingShell>
   )
@@ -120,7 +120,7 @@ export function PopularPage() {
   const products = usePopularProducts(40)
   return (
     <ListingShell title="Mais clicados" subtitle="O que os visitantes mais procuraram nos últimos 30 dias" showSort={false}>
-      <Seo title="Mais clicados" />
+      <Seo title="Mais clicados" description="Os produtos recomendados mais procurados pelos visitantes nos últimos 30 dias." />
       <ProductGrid products={products.data} loading={products.isLoading} />
     </ListingShell>
   )

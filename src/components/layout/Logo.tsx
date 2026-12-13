@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import { SITE_NAME } from '../../lib/site'
 
-export const SITE_NAME = 'Melhores Ofertas'
+// oxlint-disable-next-line react/only-export-components
+export { SITE_NAME }
 
 export function Logo({ className = '' }: { className?: string }) {
   return (

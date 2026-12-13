@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { rename } from 'node:fs/promises'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
 /**
@@ -22,12 +23,25 @@ function vercelApiDev(): Plugin {
           query.slug = decodeURIComponent(go[1])
         } else if (url.pathname === '/api/preview') {
           file = '/api/preview.ts'
+        } else if (url.pathname === '/robots.txt') {
+          file = '/api/robots.ts'
+        } else if (url.pathname === '/sitemap.xml') {
+          file = '/api/sitemap.ts'
+        } else if (url.pathname === '/llms.txt' || url.pathname === '/llms-full.txt') {
+          file = '/api/llms.ts'
+          if (url.pathname === '/llms-full.txt') query.full = '1'
+        } else if (url.pathname === '/api/render') {
+          file = '/api/render.ts' // em dev: /api/render?path=/p/slug mostra o HTML que os bots recebem
         }
         if (!file) return next()
 
         const vres = Object.assign(res, {
           status(code: number) {
             res.statusCode = code
+            return vres
+          },
+          send(body: string) {
+            res.end(body)
             return vres
           },
           json(body: unknown) {
@@ -48,8 +62,26 @@ function vercelApiDev(): Plugin {
   }
 }
 
+/**
+ * Em produção o HTML base chama-se _app.html: assim "/" não é servido como ficheiro
+ * estático e passa pela função /api/render (SEO). O /admin usa _app.html diretamente.
+ */
+function renameAppHtml(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'rename-app-html',
+    apply: 'build',
+    configResolved(c) {
+      outDir = c.build.outDir
+    },
+    async closeBundle() {
+      await rename(`${outDir}/index.html`, `${outDir}/_app.html`)
+    },
+  }
+}
+
 export default defineConfig({
   // NEXT_PUBLIC_* é o prefixo que a integração Supabase da Vercel cria (valores públicos)
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
-  plugins: [react(), tailwindcss(), vercelApiDev()],
+  plugins: [react(), tailwindcss(), vercelApiDev(), renameAppHtml()],
 })

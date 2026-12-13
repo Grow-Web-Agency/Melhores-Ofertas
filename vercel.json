@@ -1,17 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "regions": [
-    "dub1"
-  ],
+  "regions": ["dub1"],
   "rewrites": [
-    {
-      "source": "/go/:slug",
-      "destination": "/api/go/:slug"
-    },
-    {
-      "source": "/((?!api/|assets/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/llms.txt", "destination": "/api/llms" },
+    { "source": "/llms-full.txt", "destination": "/api/llms?full=1" },
+    { "source": "/go/:slug", "destination": "/api/go/:slug" },
+    { "source": "/admin", "destination": "/_app.html" },
+    { "source": "/admin/:rest*", "destination": "/_app.html" },
+    { "source": "/:path((?!api/|assets/|_app\\.html).*)", "destination": "/api/render?path=:path" }
+  ],
+  "headers": [
+    { "source": "/admin(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/_app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

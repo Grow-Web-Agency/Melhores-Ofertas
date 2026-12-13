@@ -24,7 +24,7 @@ export default function ProductPage() {
 
   return (
     <div className="space-y-5 px-3 py-4 md:px-5">
-      <Seo title={product.title} description={product.description ?? product.title} image={product.image_url} />
+      <Seo title={product.title} description={product.description ?? product.title} image={product.image_url} type="product" />
       <nav className="flex items-center gap-1 text-xs text-gray-600" aria-label="Breadcrumb">
         <Link to="/" className="hover:underline">Início</Link>
         {category && (
