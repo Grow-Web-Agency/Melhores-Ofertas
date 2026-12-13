@@ -49,5 +49,7 @@ function vercelApiDev(): Plugin {
 }
 
 export default defineConfig({
+  // NEXT_PUBLIC_* é o prefixo que a integração Supabase da Vercel cria (valores públicos)
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   plugins: [react(), tailwindcss(), vercelApiDev()],
 })

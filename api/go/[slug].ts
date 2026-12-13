@@ -6,14 +6,23 @@ const DEDUPE_SECONDS = 30
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const slug = typeof req.query.slug === 'string' ? req.query.slug : ''
-  const db = supabaseAdmin()
-
-  const { data: product } = await db
-    .from('products')
-    .select('id, affiliate_url')
-    .eq('slug', slug)
-    .eq('active', true)
-    .maybeSingle()
+  let db: ReturnType<typeof supabaseAdmin>
+  let product: { id: string; affiliate_url: string } | null = null
+  try {
+    db = supabaseAdmin()
+    const { data, error } = await db
+      .from('products')
+      .select('id, affiliate_url')
+      .eq('slug', slug)
+      .eq('active', true)
+      .maybeSingle()
+    if (error) throw error
+    product = data
+  } catch (err) {
+    console.error('go: falha ao obter o produto', err)
+    res.setHeader('Location', '/')
+    return res.status(302).end()
+  }
 
   if (!product) {
     res.setHeader('Location', '/')

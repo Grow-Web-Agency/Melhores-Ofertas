@@ -29,7 +29,7 @@ Comandos úteis: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build
    - ⚠️ Qualquer utilizador autenticado é admin. Por isso é obrigatório desligar o registo público.
 2. **Vercel:**
    - Importa o repositório. O framework Vite é detetado e o `vercel.json` já trata dos rewrites.
-   - Define estas variáveis de ambiente: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `IP_HASH_SALT` (uma string aleatória).
+   - Define estas variáveis de ambiente: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `IP_HASH_SALT` (uma string aleatória).
 
 ## Notas
 

@@ -35,7 +35,7 @@ export default function Login() {
         <h1 className="text-2xl font-normal">Iniciar sessão</h1>
         {!isSupabaseConfigured && (
           <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-800">
-            Supabase não configurado. Define VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no .env.local.
+            Supabase não configurado. Define VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY no .env.local.
           </p>
         )}
         {error && <p className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</p>}
