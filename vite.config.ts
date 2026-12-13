@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { rename } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
 /**
@@ -76,6 +76,12 @@ function renameAppHtml(): Plugin {
     },
     async closeBundle() {
       await rename(`${outDir}/index.html`, `${outDir}/_app.html`)
+      // Embute o HTML na função /api/render (referências aos assets deste build, sem fetch)
+      const html = await readFile(`${outDir}/_app.html`, 'utf8')
+      await writeFile(
+        'api/_generated/app-html.ts',
+        `// Gerado por vite.config.ts (renameAppHtml) em cada \`vite build\`. Em dev fica vazio.\nexport const APP_HTML = ${JSON.stringify(html)}\n`,
+      )
     },
   }
 }
