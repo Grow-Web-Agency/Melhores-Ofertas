@@ -11,23 +11,36 @@ import { isIndexable, siteUrl } from './_lib/site.js'
  */
 let cachedTemplate: { html: string; at: number } | null = null
 
+const isAppTemplate = (html: string) => html.includes('<div id="root"></div>') && html.includes('/assets/')
+
 async function getTemplate(origin: string): Promise<string> {
   if (cachedTemplate && Date.now() - cachedTemplate.at < 5 * 60_000) return cachedTemplate.html
+  // O URL do deploy (*-hash.vercel.app) está protegido pela Vercel Authentication e redireciona
+  // para o login; por isso usa primeiro o domínio de produção e nunca segue redirects.
+  const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  const candidates = [...new Set([...(prod ? [`https://${prod}`] : []), origin])]
   let html: string | null = null
-  try {
-    const res = await fetch(`${origin}/_app.html`, { signal: AbortSignal.timeout(4000) })
-    if (res.ok) html = await res.text()
-  } catch {
-    /* tenta o ficheiro local (dev) */
+  for (const base of candidates) {
+    try {
+      const res = await fetch(`${base}/_app.html`, { redirect: 'manual', signal: AbortSignal.timeout(4000) })
+      const text = res.ok ? await res.text() : ''
+      if (isAppTemplate(text)) {
+        html = text
+        break
+      }
+    } catch {
+      /* tenta o próximo */
+    }
   }
   if (!html) {
     try {
-      html = await readFile(`${process.cwd()}/index.html`, 'utf8')
+      const local = await readFile(`${process.cwd()}/index.html`, 'utf8') // dev
+      if (local.includes('<div id="root"></div>')) html = local
     } catch {
       /* sem template */
     }
   }
-  if (!html) throw new Error('template indisponível')
+  if (!html) throw new Error(`template indisponível (${candidates.join(', ')})`)
   cachedTemplate = { html, at: Date.now() }
   return html
 }
