@@ -10,6 +10,9 @@ import { captureVisitSource } from './lib/tracking'
 
 captureVisitSource()
 
+// Meta tags pré-renderizadas no servidor (para crawlers): o Helmet passa a geri-las
+document.head.querySelectorAll('[data-ssr]').forEach((el) => el.remove())
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false, retry: 1 } },
 })

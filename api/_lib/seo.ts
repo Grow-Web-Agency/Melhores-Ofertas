@@ -290,23 +290,23 @@ ${p.description ? `<h2>Porque recomendamos</h2><p>${esc(p.description).replace(/
 /** Injeta as meta tags e o corpo no index.html gerado pelo Vite. */
 export function renderHtml(template: string, meta: PageMeta, opts: { indexable: boolean }): string {
   const robots = meta.noindex || !opts.indexable ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'
-  // data-rh="true" → o react-helmet-async assume estas tags e substitui-as na navegação (sem duplicados)
+  // data-ssr → o react-helmet-async assume estas tags e substitui-as na navegação (sem duplicados)
   const tags = [
     `<title>${esc(meta.title)}</title>`,
-    `<meta data-rh="true" name="description" content="${esc(meta.description)}">`,
-    `<meta data-rh="true" name="robots" content="${robots}">`,
-    `<link data-rh="true" rel="canonical" href="${esc(meta.canonical)}">`,
-    `<meta data-rh="true" property="og:site_name" content="${esc(SITE_NAME)}">`,
-    `<meta data-rh="true" property="og:locale" content="${SITE_LOCALE}">`,
-    `<meta data-rh="true" property="og:type" content="${meta.type === 'product' ? 'product' : 'website'}">`,
-    `<meta data-rh="true" property="og:title" content="${esc(meta.title)}">`,
-    `<meta data-rh="true" property="og:description" content="${esc(meta.description)}">`,
-    `<meta data-rh="true" property="og:url" content="${esc(meta.canonical)}">`,
-    ...(meta.image ? [`<meta data-rh="true" property="og:image" content="${esc(meta.image)}">`] : []),
-    `<meta data-rh="true" name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">`,
-    `<meta data-rh="true" name="twitter:title" content="${esc(meta.title)}">`,
-    `<meta data-rh="true" name="twitter:description" content="${esc(meta.description)}">`,
-    ...(meta.image ? [`<meta data-rh="true" name="twitter:image" content="${esc(meta.image)}">`] : []),
+    `<meta data-ssr name="description" content="${esc(meta.description)}">`,
+    `<meta data-ssr name="robots" content="${robots}">`,
+    `<link data-ssr rel="canonical" href="${esc(meta.canonical)}">`,
+    `<meta data-ssr property="og:site_name" content="${esc(SITE_NAME)}">`,
+    `<meta data-ssr property="og:locale" content="${SITE_LOCALE}">`,
+    `<meta data-ssr property="og:type" content="${meta.type === 'product' ? 'product' : 'website'}">`,
+    `<meta data-ssr property="og:title" content="${esc(meta.title)}">`,
+    `<meta data-ssr property="og:description" content="${esc(meta.description)}">`,
+    `<meta data-ssr property="og:url" content="${esc(meta.canonical)}">`,
+    ...(meta.image ? [`<meta data-ssr property="og:image" content="${esc(meta.image)}">`] : []),
+    `<meta data-ssr name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">`,
+    `<meta data-ssr name="twitter:title" content="${esc(meta.title)}">`,
+    `<meta data-ssr name="twitter:description" content="${esc(meta.description)}">`,
+    ...(meta.image ? [`<meta data-ssr name="twitter:image" content="${esc(meta.image)}">`] : []),
     ...meta.jsonLd.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ')
 

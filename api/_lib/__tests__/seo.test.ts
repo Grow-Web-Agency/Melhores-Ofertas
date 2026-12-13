@@ -56,7 +56,7 @@ describe('renderHtml', () => {
     expect(html).not.toContain('content="y"')
     expect(html).toContain('Monitor LG &lt;25&quot;&gt;')
     expect(html).not.toContain('<25">')
-    expect(html).toContain('<link data-rh="true" rel="canonical" href="https://exemplo.pt/p/monitor-lg">')
+    expect(html).toContain('<link data-ssr rel="canonical" href="https://exemplo.pt/p/monitor-lg">')
     expect(html).toContain('application/ld+json')
     expect(html).toMatch(/<div id="root">.+<\/div>/s)
   })
